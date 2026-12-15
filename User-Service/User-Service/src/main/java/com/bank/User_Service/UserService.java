@@ -1,11 +1,10 @@
+
 package com.bank.User_Service;
 
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-
 
 @Service
 public class UserService {
@@ -28,11 +27,22 @@ public class UserService {
         return userRepository.findById(id).orElse(null);
     }
 
+    // Update User
+    public UserEntity updateUser(Long id, UserEntity user) {
+
+        UserEntity existingUser = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        existingUser.setName(user.getName());
+        existingUser.setEmail(user.getEmail());
+        existingUser.setMobileNo(user.getMobileNo());
+        existingUser.setAddress(user.getAddress());
+
+        return userRepository.save(existingUser);
+    }
+
     // Delete User
     public void deleteUser(Long id) {
         userRepository.deleteById(id);
     }
 }
-
-
-
